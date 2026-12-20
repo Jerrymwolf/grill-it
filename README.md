@@ -2,7 +2,9 @@
 
 **Check a claim with an AI agent before you quote it, share it, or act on it.**
 
-Paste a headline, a link, or the exact sentence you doubt. Grill It gives you a short verdict, the evidence behind it, and a version you can defend. Ask a follow-up to dig deeper.
+**Paste a link or the full text of a news article directly into your AI chat.** You can also paste a research excerpt, a social media post, or a single claim. If the text is already in the chat, just ask, “Use Grill It to check the claims above.”
+
+Grill It gives you a short verdict, the evidence behind it, and a version you can defend. Ask a follow-up to dig deeper.
 
 [**Try it without installing**](#try-it-in-one-minute) · [**Download the skill**](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip) · [Installation guide](#install-it-once)
 
