@@ -1,26 +1,26 @@
 # Grill It
 
-**Upload an article to your AI chat and ask Grill It to fact-check it.**
+**Upload or paste a news article, a research paper, or your own writing into your AI chat. Ask Grill It to fact-check the claims.**
 
-Grill It picks out the main factual claims, checks them against available evidence, and explains what holds up, what’s wrong, and what it couldn’t verify. You can ask about any claim in more detail.
+Grill It picks out the main factual claims, checks them against available evidence, and explains what holds up, what’s wrong, and what it couldn’t verify. If you’re reviewing your own draft, it can also flag where your wording goes beyond the evidence and suggest a more accurate sentence.
 
 [**Try it without installing**](#try-it-in-one-minute) · [**Download the skill**](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip) · [Installation guide](#install-it-once)
 
 ## Try it in one minute
 
 1. **Set up Grill It.** If you haven’t installed it, copy [these instructions](https://raw.githubusercontent.com/Jerrymwolf/grill-it/main/grill-it.txt) into a new AI chat and send them. No GitHub account or coding required.
-2. **Add your article.** Use the **+** or paperclip button in your chat to attach a PDF or document. You can also paste a link, the full text, a social media post, or a single claim. If the article is already in the chat, skip this step.
+2. **Add the material you want checked.** Use the **+** or paperclip button in your chat to attach a PDF or document. You can also paste a link, the full text, a social media post, or a single claim. If the text is already in the chat, skip this step.
 3. **Send this request.** You don’t have to pick out the claims yourself.
 
 ```text
-Use Grill It to fact-check this article. Does the headline hold up?
+Use Grill It to fact-check this text. Does the evidence support the main conclusion?
 For each main factual claim, give me a short verdict in plain English.
-Point to the passage in the article and link the original evidence.
+Show me where each claim appears and link the original evidence you checked.
 Separate opinion from fact. Flag anything you couldn't read or verify.
-End with what I can safely repeat.
+Suggest more accurate wording for any overstatement. End with what I can safely repeat.
 ```
 
-**Reading a file and verifying its claims are separate steps.** For an independent fact-check, use an AI agent that can open outside sources. With only the article, it can still check the math, the reasoning, and whether the headline matches the text.
+**Reading a file and verifying its claims are separate steps.** For an independent fact-check, use an AI agent that can open outside sources. With only the text you provide, it can still check the math, the reasoning, and whether the conclusions follow from the evidence presented.
 
 ## What a fact-check looks like
 
@@ -62,7 +62,7 @@ The prompt deliberately broadens a real finding. [GitHub reported a 55% speedup 
 
 ## Check your own claim
 
-Copy the exact wording, including words like *may*, *all*, and *since 2020*. Include a link to the article if you have one. Replace the brackets below.
+Copy the exact wording, including words like *may*, *all*, and *since 2020*. Include a link to the source if you have one. Replace the brackets below.
 
 ```text
 Use Grill It to check “[exact claim]” from [link or excerpt].
@@ -93,7 +93,7 @@ A skill is a set of instructions your AI agent can reuse in new chats. Pick your
 1. [Download grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). Leave it zipped in **Downloads**.
 2. Open [Plugins in Claude](https://claude.ai/plugins). Choose **Add → Upload plugin**. If you see **Customize**, choose **Customize → Skills → + → Create skill → Upload a skill**.
 3. Select **grill-it.zip**. Check that Grill It is enabled.
-4. Open a new chat, attach an article, and send the [fact-check request](#try-it-in-one-minute).
+4. Open a new chat, attach your file, and send the [fact-check request](#try-it-in-one-minute).
 
 [Claude’s official guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) covers both menu layouts and organization settings.
 
@@ -110,7 +110,7 @@ https://github.com/Jerrymwolf/grill-it/tree/main/grill-it
 If grill-it already exists, ask before replacing it.
 ```
 
-Start a new chat. Type **$grill-it** and provide the article file, link, or text. If the skill doesn’t appear in the picker, restart Codex and check the [official guide](https://learn.chatgpt.com/docs/build-skills).
+Start a new chat. Type **$grill-it** and provide the file, link, or text. If the skill doesn’t appear in the picker, restart Codex and check the [official guide](https://learn.chatgpt.com/docs/build-skills).
 
 </details>
 
