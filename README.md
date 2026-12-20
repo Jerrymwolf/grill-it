@@ -1,111 +1,126 @@
 # Grill It
 
-**What can you safely repeat after reading an article?**
+**Check a claim with an AI agent before you quote it, share it, or act on it.**
 
-Give Grill It a link, a passage, or a claim. It tells you **what holds up**, **what’s uncertain**, and **why** in plain English. Ask a follow-up to go as deep as you like.
+Paste a headline, a link, or the exact sentence you doubt. Grill It gives you a short verdict, the evidence behind it, and a version you can defend. Ask a follow-up to dig deeper.
 
-[Try it in a chat](#try-it-in-one-minute) · [Download the skill](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip) · [Installation help](#install-it-once) · [Troubleshooting](#troubleshooting)
+[**Try it without installing**](#try-it-in-one-minute) · [**Download the skill**](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip) · [Installation guide](#install-it-once)
 
 ## Try it in one minute
 
-You don’t need a GitHub account or any coding experience. A skill is a set of instructions your AI can reuse. You can try the full instructions in a single chat before you decide to install anything.
-
-1. Open [Grill It as plain text](https://raw.githubusercontent.com/Jerrymwolf/grill-it/main/grill-it.txt). Select all and copy. On a phone, press and hold the text to find **Select All**. On a computer, use **Ctrl+A** then **Ctrl+C**, or **⌘A** then **⌘C** on a Mac.
-2. Open a new chat in your AI app, paste the text, and send it. The AI should ask what you want to check.
-3. Paste an article or try the example below. Use the copy button in the corner of the box.
+1. Open [the plain-text instructions](https://raw.githubusercontent.com/Jerrymwolf/grill-it/main/grill-it.txt). Copy all the text into a new AI chat and send it. No GitHub account or coding required.
+2. **For a fact-check, use an agent that can open sources.** If it can only read what you paste, it can check the reasoning and arithmetic. It can’t independently confirm the underlying facts.
+3. Try the example below or [check your own claim](#check-your-own-claim).
 
 ```text
-In May, 20 out of 100 riders reported a late bus. In June, 10 out of 100 did.
-We launched an app and added extra buses in June.
-This proves the app cut delays in half.
+Check this claim: “AI makes software developers 55% more productive.”
+
+Trace the number to the original study. What did it actually measure?
+Look for independent evidence that could change the verdict.
+Link the exact passages you checked. Tell me what you couldn't verify.
+Keep it brief. What can I safely repeat?
 ```
 
-### What a good answer looks like
+## What a fact-check looks like
 
-> **Bottom line** — Half as many riders reported delays. We don’t know whether the app made buses run on time.
->
-> **Why** — The survey counted people who reported a delay. It never counted late buses. The extra buses could also explain why fewer riders reported a problem.
->
-> **Safe to say** — Reports of delays fell after the app launched and the bus company added service.
->
-> **Go deeper**
->
-> 1. How could we test the app fairly?
-> 2. Could the app help riders even if buses were just as late?
-> 3. What would be an honest headline?
+The prompt deliberately broadens a real finding. [GitHub reported a 55% speedup on a coding task](https://blog.github.com/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/). Can a manager use that number to forecast a team’s output?
 
-Reply **1** or ask your own question, such as “What’s the strongest case for the author?” A good answer to **1** compares routes with the same bus service and checks actual arrival times.
+> **Bottom line — Unproven as stated.** The 55% figure describes time saved on one assignment. It doesn’t tell you how much more work a software team can deliver.
+>
+> **Why** — In a [GitHub Copilot experiment, page 5](https://arxiv.org/pdf/2302.06590#page=5), developers built a web server. Among those who finished, the group with Copilot averaged 71 minutes versus 161 without it. That’s about 56% less time.
+>
+> In [METR’s early 2025 study](https://arxiv.org/abs/2507.09089), 16 experienced developers worked on 246 tasks in projects they knew well. Tasks took 19% longer on average when AI was allowed.
+>
+> **Safe to say** — Developers with Copilot finished one exercise faster on average. Neither study gives a reliable percentage for your team.
 
-That’s the whole workflow. Paste the instructions again in a new chat, or install the skill once below.
+**Go deeper** — Ask the agent any follow-up. If it offers numbered questions like these, reply with a number.
+
+1. How can both studies be right?
+2. Does saving 56% of the time mean producing 56% more work?
+3. What would we have to measure before budgeting for a productivity gain?
+
+<details>
+<summary><strong>Check the answer yourself</strong> · source passages, arithmetic, and a later update</summary>
+
+- **Trace the number.** In the [original paper](https://arxiv.org/pdf/2302.06590#page=5), search for **71.17**. GitHub’s post and the paper describe the same experiment. The time comparison includes only developers who finished. The two groups averaged 160.89 and 71.17 minutes. The difference was 89.72 minutes, or **55.8%** of the time the group without Copilot took.
+- **Compare the work.** In [METR’s study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), search for **246**. Maintaining familiar software involves different work from building the same small server from scratch. The studies also used different tools. Averaging the two percentages would give a misleading answer.
+- **Check for updates.** In [February 2026](https://metr.org/blog/2026-02-24-uplift-update/), METR reported signs of speedups in a later experiment. Some developers declined to participate because they didn’t want to work without AI. METR warned that this made the new estimate unreliable. Treat the earlier slowdown as a finding about that specific setting.
+
+</details>
+
+## Check your own claim
+
+Copy the exact wording, including words like *may*, *all*, and *since 2020*. Include a link to the article if you have one. Replace the brackets below.
+
+```text
+Use Grill It to check “[exact claim]” from [link or excerpt].
+What holds up? What goes too far? Show me the strongest evidence
+on each side and flag anything you couldn’t check.
+```
+
+## How to read the verdict
+
+| Verdict | What the evidence lets you say |
+| --- | --- |
+| **Supported** | The evidence backs the claim as written, including who, when, and how much. |
+| **Mixed** | One part holds up and another needs a qualification. Ask which is which. |
+| **Unproven** | The evidence leaves the question open. The claim could still be true. |
+| **False** | Reliable evidence directly contradicts the claim. Ask to see the contradiction. |
+
+**Couldn’t verify** means the agent hit a limit, such as a missing table or a paywall. With an opinion piece, ask which facts support the author’s judgment.
+
+Before passing a claim along, **open the decisive citation**. Does the passage support the exact words you plan to repeat? If several articles cite the same study, you still have one study.
 
 ## Install it once
 
-Choose **one** route. If you use ChatGPT in a browser or don’t see a skills menu, [use the chat instructions](#try-it-in-one-minute).
+A skill is a set of instructions your AI agent can reuse in new chats. Pick your app below. If you prefer to paste the instructions, [the chat version](#try-it-in-one-minute) works without installation.
 
-| I use… | Start here |
-| --- | --- |
-| Claude | [Upload the ZIP](#claude) |
-| Codex | [Paste one installation request](#codex) |
-| Another app with skills | [Choose the file your app asks for](#other-apps) |
-
-### Claude
+<details>
+<summary><strong>Claude</strong> · upload the ZIP</summary>
 
 1. [Download grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). Leave it zipped in **Downloads**.
-2. Open [Plugins in Claude](https://claude.ai/plugins). Choose **Add → Upload plugin**. If your sidebar says **Customize**, choose **Customize → Skills → + → Create skill → Upload a skill**.
-3. Select **grill-it.zip**. Enable Grill It if asked.
-4. In a new chat, type **Use Grill It to check this claim** and paste the bus example or your own article.
+2. Open [Plugins in Claude](https://claude.ai/plugins). Choose **Add → Upload plugin**. If you see **Customize**, choose **Customize → Skills → + → Create skill → Upload a skill**.
+3. Select **grill-it.zip**. Check that Grill It is enabled.
+4. Open a new chat and type **Use Grill It to check this claim** followed by your claim or article.
 
 [Claude’s official guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) covers both menu layouts and organization settings.
 
-### Codex
+</details>
+
+<details>
+<summary><strong>Codex</strong> · paste one installation request</summary>
 
 Copy this request into Codex and send it.
 
 ```text
-Use $skill-installer to install the personal skill at
+Use $skill-installer to install the skill at
 https://github.com/Jerrymwolf/grill-it/tree/main/grill-it
 If grill-it already exists, ask before replacing it.
 ```
 
-Start a new chat. Type **$grill-it** followed by the article link or text. If it doesn’t appear, restart Codex and check the [official guide](https://learn.chatgpt.com/docs/build-skills).
+Start a new chat. Type **$grill-it** and paste your claim or article. If the skill doesn’t appear in the picker, restart Codex and check the [official guide](https://learn.chatgpt.com/docs/build-skills).
 
-### Other apps
+</details>
 
-Grill It uses the [Agent Skills standard](https://agentskills.io/specification). Your app decides which formats it accepts. Start with [grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip).
+<details>
+<summary><strong>Other AI apps</strong> · choose the format your app accepts</summary>
 
-| The app asks for… | What to give it |
+Grill It uses the [Agent Skills standard](https://agentskills.io/specification). Start with [grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip).
+
+| Your app asks for | What to select |
 | --- | --- |
 | A ZIP file | The downloaded **grill-it.zip**, unopened |
-| A skill folder | Unzip the file and choose the **grill-it** folder that contains **SKILL.md** |
-| A Markdown file | Unzip the file and select **SKILL.md** inside that folder |
+| A skill folder | Unzip it and choose the **grill-it** folder containing **SKILL.md** |
+| A Markdown file | Unzip it and select **SKILL.md** inside that folder |
 | Instructions | Copy [the plain text](https://raw.githubusercontent.com/Jerrymwolf/grill-it/main/grill-it.txt) into the instructions box |
 
-**Check your setup.** In a fresh chat, ask the app to use Grill It on the bus example. Look for two points. The survey measured reports, and an increase in bus service offers another explanation. The wording will vary.
-
-## What should I ask?
-
-| If you’re reading… | Try asking… |
-| --- | --- |
-| A news story | Does the headline match what the reporting shows? |
-| A study | Who did they study, and does that include people like me? |
-| A policy proposal | Who benefits, who pays, and what could go wrong? |
-| A viral post | Do these three sources all trace back to one person? |
-| Your own draft | Which sentence claims more than my evidence supports? |
+</details>
 
 ## Troubleshooting
 
-- **The upload failed.** Check the filename. Use [grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). GitHub’s green **Code** button downloads the whole repository with an extra folder. If your browser automatically unzipped the download, compress the **grill-it** folder again.
-- **There’s no upload button.** Your app or organization may restrict skills. If permitted, [try the chat version](#try-it-in-one-minute).
-- **The AI can’t open my article.** Paste a passage you’re allowed to share. Ask “What can you tell from this passage alone?” Keep confidential information out of the chat.
-- **I only got a summary.** Ask “Use Grill It. Which claim has the weakest support, if any? Show me the evidence.”
-- **I don’t see sources.** Ask which sources the AI actually opened. An AI without browsing can check the reasoning in your text but can’t independently verify outside facts.
+- **How do I copy all the text?** On a phone, press and hold, then choose **Select All → Copy**. Use **Ctrl+A** then **Ctrl+C** on Windows or **⌘A** then **⌘C** on a Mac.
+- **The upload failed.** Use [grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). GitHub’s green **Code** button adds an extra folder. If your browser unzipped the download, compress the **grill-it** folder again.
+- **The article won’t open.** Paste a passage you’re allowed to share. Ask “What does this passage establish on its own?” Keep confidential information out of the chat.
+- **I got a summary without evidence.** Ask “Which original sources did you open? Show me the passage that decides the verdict.” If the agent cannot do that, treat its answer as unverified.
 
-## How much should I trust it?
-
-**Unproven** means the evidence falls short. **False** means reliable evidence contradicts the claim. Grill It can also conclude that an argument holds up. It checks whether the author already answered the strongest objection.
-
-AI can miss context or cite a source incorrectly. Open the cited passage before relying on a consequential claim. Your AI app handles your text and any searches. The [skill](grill-it/SKILL.md) contains instructions and a [license](LICENSE). There’s no program to run or separate account to create.
-
-## Share Grill It
-
-Send someone **[github.com/Jerrymwolf/grill-it](https://github.com/Jerrymwolf/grill-it)**. The [MIT license](LICENSE) lets you use, change, and redistribute Grill It. Include the copyright and license notice when sharing copies.
+Grill It runs in your chosen AI app. That app handles the text and searches. You can [inspect the complete instructions](grill-it/SKILL.md) or [share this guide](https://github.com/Jerrymwolf/grill-it). The [MIT license](LICENSE) permits reuse and redistribution with the copyright and license notice.
