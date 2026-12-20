@@ -1,18 +1,30 @@
 # Grill It
 
-**Check a claim with an AI agent before you quote it, share it, or act on it.**
+**Upload an article to your AI chat and ask Grill It to fact-check it.**
 
-**Paste a link or the full text of a news article directly into your AI chat.** You can also paste a research excerpt, a social media post, or a single claim. If the text is already in the chat, just ask, “Use Grill It to check the claims above.”
-
-Grill It gives you a short verdict, the evidence behind it, and a version you can defend. Ask a follow-up to dig deeper.
+Grill It picks out the main factual claims, checks them against available evidence, and explains what holds up, what’s wrong, and what it couldn’t verify. You can ask about any claim in more detail.
 
 [**Try it without installing**](#try-it-in-one-minute) · [**Download the skill**](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip) · [Installation guide](#install-it-once)
 
 ## Try it in one minute
 
-1. Open [the plain-text instructions](https://raw.githubusercontent.com/Jerrymwolf/grill-it/main/grill-it.txt). Copy all the text into a new AI chat and send it. No GitHub account or coding required.
-2. **For a fact-check, use an agent that can open sources.** If it can only read what you paste, it can check the reasoning and arithmetic. It can’t independently confirm the underlying facts.
-3. Try the example below or [check your own claim](#check-your-own-claim).
+1. **Set up Grill It.** If you haven’t installed it, copy [these instructions](https://raw.githubusercontent.com/Jerrymwolf/grill-it/main/grill-it.txt) into a new AI chat and send them. No GitHub account or coding required.
+2. **Add your article.** Use the **+** or paperclip button in your chat to attach a PDF or document. You can also paste a link, the full text, a social media post, or a single claim. If the article is already in the chat, skip this step.
+3. **Send this request.** You don’t have to pick out the claims yourself.
+
+```text
+Use Grill It to fact-check this article. Does the headline hold up?
+For each main factual claim, give me a short verdict in plain English.
+Point to the passage in the article and link the original evidence.
+Separate opinion from fact. Flag anything you couldn't read or verify.
+End with what I can safely repeat.
+```
+
+**Reading a file and verifying its claims are separate steps.** For an independent fact-check, use an AI agent that can open outside sources. With only the article, it can still check the math, the reasoning, and whether the headline matches the text.
+
+## What a fact-check looks like
+
+Want to try it without a file? Send this sample claim or [check your own](#check-your-own-claim).
 
 ```text
 Check this claim: “AI makes software developers 55% more productive.”
@@ -22,8 +34,6 @@ Look for independent evidence that could change the verdict.
 Link the exact passages you checked. Tell me what you couldn't verify.
 Keep it brief. What can I safely repeat?
 ```
-
-## What a fact-check looks like
 
 The prompt deliberately broadens a real finding. [GitHub reported a 55% speedup on a coding task](https://blog.github.com/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/). Can a manager use that number to forecast a team’s output?
 
@@ -83,7 +93,7 @@ A skill is a set of instructions your AI agent can reuse in new chats. Pick your
 1. [Download grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). Leave it zipped in **Downloads**.
 2. Open [Plugins in Claude](https://claude.ai/plugins). Choose **Add → Upload plugin**. If you see **Customize**, choose **Customize → Skills → + → Create skill → Upload a skill**.
 3. Select **grill-it.zip**. Check that Grill It is enabled.
-4. Open a new chat and type **Use Grill It to check this claim** followed by your claim or article.
+4. Open a new chat, attach an article, and send the [fact-check request](#try-it-in-one-minute).
 
 [Claude’s official guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) covers both menu layouts and organization settings.
 
@@ -100,7 +110,7 @@ https://github.com/Jerrymwolf/grill-it/tree/main/grill-it
 If grill-it already exists, ask before replacing it.
 ```
 
-Start a new chat. Type **$grill-it** and paste your claim or article. If the skill doesn’t appear in the picker, restart Codex and check the [official guide](https://learn.chatgpt.com/docs/build-skills).
+Start a new chat. Type **$grill-it** and provide the article file, link, or text. If the skill doesn’t appear in the picker, restart Codex and check the [official guide](https://learn.chatgpt.com/docs/build-skills).
 
 </details>
 
@@ -121,8 +131,8 @@ Grill It uses the [Agent Skills standard](https://agentskills.io/specification).
 ## Troubleshooting
 
 - **How do I copy all the text?** On a phone, press and hold, then choose **Select All → Copy**. Use **Ctrl+A** then **Ctrl+C** on Windows or **⌘A** then **⌘C** on a Mac.
-- **The upload failed.** Use [grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). GitHub’s green **Code** button adds an extra folder. If your browser unzipped the download, compress the **grill-it** folder again.
-- **The article won’t open.** Paste a passage you’re allowed to share. Ask “What does this passage establish on its own?” Keep confidential information out of the chat.
+- **The skill ZIP won’t upload.** Use [grill-it.zip](https://github.com/Jerrymwolf/grill-it/releases/latest/download/grill-it.zip). GitHub’s green **Code** button adds an extra folder. If your browser unzipped the download, compress the **grill-it** folder again.
+- **The chat can’t read my attachment or open the link.** Paste a passage you’re allowed to share. Ask “What does this passage establish on its own?” Keep confidential information out of the chat.
 - **I got a summary without evidence.** Ask “Which original sources did you open? Show me the passage that decides the verdict.” If the agent cannot do that, treat its answer as unverified.
 
 Grill It runs in your chosen AI app. That app handles the text and searches. You can [inspect the complete instructions](grill-it/SKILL.md) or [share this guide](https://github.com/Jerrymwolf/grill-it). The [MIT license](LICENSE) permits reuse and redistribution with the copyright and license notice.
